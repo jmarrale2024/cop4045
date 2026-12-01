@@ -1,0 +1,13 @@
+<section class="card search-card" aria-labelledby="search-heading">
+  <span class="eyebrow">FIND A CONVERSATION</span>
+  <h2 id="search-heading">Search comments</h2>
+  <p class="muted">A word, a hashtag, or someone you know.</p>
+  <form action="{{ url_for('search') }}" method="get">
+    <label for="search-text">Search text</label>
+    <input id="search-text" name="q" type="search" value="{{ query }}" placeholder="e.g. basketball #NBA" aria-describedby="search-help">
+    <label for="search-author">Author <span class="optional">optional</span></label>
+    <input id="search-author" name="author" value="{{ author }}" placeholder="Enter a name">
+    <p id="search-help" class="field-help">Use spaces or commas between items. Results match every item. Leave both fields empty to see all comments.</p>
+    <button class="button secondary" type="submit">Search comments <span aria-hidden="true">→</span></button>
+  </form>
+</section>

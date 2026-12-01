@@ -1,0 +1,45 @@
+{% if comments %}
+<div class="table-wrap">
+  <table class="comments-table">
+    <caption class="visually-hidden">{{ 'Search results' if request.endpoint == 'search' else 'All comments, newest first' }}</caption>
+    <thead>
+      <tr><th scope="col">WHO &amp; WHEN</th><th scope="col">THE CONVERSATION</th></tr>
+    </thead>
+    <tbody>
+      {% for comment in comments %}
+      <tr>
+        <td class="author-cell">
+          <span class="avatar" aria-hidden="true">{{ comment.author[:1] | upper }}</span>
+          <div class="author-details">
+            <strong>{{ comment.author }}</strong>
+            <time datetime="{{ comment.created_at }}">{{ comment.created_at | display_date }}</time>
+          </div>
+        </td>
+        <td class="comment-cell">
+          <p class="comment-body">{{ comment.body }}</p>
+          {% if comment.hashtags %}
+          <div class="tags" aria-label="Hashtags">
+            {% for hashtag in comment.hashtags.split() %}
+              <a class="tag" href="{{ url_for('search', q=hashtag) }}">{{ hashtag }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state">
+  <span class="empty-icon" aria-hidden="true">“</span>
+  {% if request.endpoint == 'search' %}
+    <h3>No comments found.</h3>
+    <p>Try fewer search items or a different author.</p>
+    <a class="text-link" href="{{ url_for('search') }}">See all comments →</a>
+  {% else %}
+    <h3>Every conversation starts somewhere.</h3>
+    <p>The board is ready for your first comment. What’s on your mind?</p>
+  {% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AN OPEN SPACE FOR EVERYDAY THOUGHTS</p>
+  <h1>{% if session.get('username') %}Hello, {{ session.username }}<span class="accent">.</span>{% else %}Good conversations<br>start <em>right here.</em>{% endif %}</h1>
+  <p>Share what’s on your mind. See what’s on everyone else’s.</p>
+</section>
+
+<div class="forms-grid">
+  <section class="card compose-card" aria-labelledby="compose-heading">
+    <div class="section-topline"><span class="eyebrow">ADD YOUR VOICE</span><span class="small-note">A thought worth sharing.</span></div>
+    <h2 id="compose-heading">Leave a comment</h2>
+    {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+    <form action="{{ url_for('index') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+      <div class="input-row">
+        <div>
+          <label for="author">Your name</label>
+          <input id="author" name="author" value="{{ form.author }}" placeholder="What should we call you?" autocomplete="nickname" maxlength="80" required>
+        </div>
+        <div>
+          <label for="hashtags">Hashtags <span class="optional">optional</span></label>
+          <input id="hashtags" name="hashtags" value="{{ form.hashtags }}" placeholder="#NBA, #Heat" maxlength="600" aria-describedby="hashtag-help">
+        </div>
+      </div>
+      <label for="comment">Your comment</label>
+      <textarea id="comment" name="comment" placeholder="Something you noticed? A question? A hot take?" rows="4" maxlength="4000" required>{{ form.comment }}</textarea>
+      <div class="compose-actions">
+        <p id="hashtag-help" class="field-help">Keep it kind. Add up to 10 hashtags to help others find your post.</p>
+        <button class="button primary" type="submit">Send comment <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </section>
+  {% include "_search_form.html" %}
+</div>
+
+<section class="posts-section" aria-labelledby="posts-heading">
+  <div class="posts-heading">
+    <h2 id="posts-heading">Recent posts <span class="count">{{ comments | length }}</span></h2>
+    <span class="small-note">All comments · Newest first</span>
+  </div>
+  {% include "_comments.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A little space for big conversations. Share a comment and find your next conversation.">
+  <title>{% block title %}The Comment Board{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="The Comment Board home">
+      <span class="brand-mark" aria-hidden="true">cb<span>.</span></span>
+      <span>The Comment Board<small>A place to share a little.</small></span>
+    </a>
+    <a class="header-link" href="{{ url_for('index') }}">The board <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="page-shell">
+    {% for message in get_flashed_messages() %}
+      <div class="notice success" role="status">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <span>Program author: <strong>{{ config.PROGRAM_AUTHOR }}</strong></span>
+    <span>A little thought can start a good conversation.</span>
+  </footer>
+</body>
+</html>
